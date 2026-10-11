@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Password;
 
 class RegisterTenantRequest extends FormRequest
 {
@@ -22,7 +23,7 @@ class RegisterTenantRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'agency_name' => ['required|string|max:120'],
+            'agency_name' => ['required', 'string', 'max:120'],
             'slug' => [
                 'required',
                 'string',
