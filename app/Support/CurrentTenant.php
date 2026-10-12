@@ -31,4 +31,9 @@ class CurrentTenant
         }
         return $this->tenant->id;
     }
+
+    public function forget(): void
+    {
+        $this->tenant = null;
+    }
 }
