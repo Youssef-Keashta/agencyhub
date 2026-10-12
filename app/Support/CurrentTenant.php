@@ -24,7 +24,7 @@ class CurrentTenant
         return $this->tenant !== null;
     }
 
-    public function id(): ?int
+    public function id(): int
     {
         if (! $this->has()) {
             throw new NoTenantContextException();
