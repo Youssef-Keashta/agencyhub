@@ -8,8 +8,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::middleware(['auth'])->group(function () {
-    Route::get('/{tenant}/dashboard', DashboardController::class)
+Route::middleware(['auth', 'tenant'])->prefix('{tenant}')->group(function () {
+    Route::get('/dashboard', DashboardController::class)
         ->name('tenant.dashboard');
 });
 
