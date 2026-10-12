@@ -1,0 +1,80 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Client;
+use App\Models\Tenant;
+use App\Http\Requests\StoreClientRequest;
+use App\Http\Requests\UpdateClientRequest;
+
+class ClientController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        return view('clients.index', ['clients' => Client::orderBy('name')->get()]);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('clients.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(StoreClientRequest $request)
+    {
+        Client::create($request->validated());
+        return redirect()
+            ->route('tenant.clients.index', ['tenant' => auth()->user()->tenant->slug])
+            ->with('status', 'Client created.');    
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Tenant $tenant, string $client)
+    {   
+        $client = Client::findOrFail($client);
+        return view('clients.show', compact('client'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Tenant $tenant, string $client)
+    {
+        $client = Client::findOrFail($client);
+        return view('clients.edit', compact('client'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(UpdateClientRequest $request, Tenant $tenant, string $client)
+    {
+        $client = Client::findOrFail($client);
+        $client->update($request->validated());
+        return redirect()
+            ->route('tenant.clients.index', ['tenant' => auth()->user()->tenant->slug])
+            ->with('status', 'Client updated.');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Tenant $tenant, string $client)
+    {
+        $client = Client::findOrFail($client);
+        $client->delete();
+        return redirect()
+            ->route('tenant.clients.index', ['tenant' => auth()->user()->tenant->slug])
+            ->with('status', 'Client deleted.');
+    }
+}
