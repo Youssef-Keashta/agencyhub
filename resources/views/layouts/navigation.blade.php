@@ -15,7 +15,10 @@
                     <x-nav-link :href="route('tenant.dashboard', ['tenant' => auth()->user()->tenant->slug])" :active="request()->routeIs('tenant.dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                </div>
+                    <x-nav-link :href="route('tenant.clients.index', ['tenant' => auth()->user()->tenant->slug])" :active="request()->routeIs('tenant.clients.*')">
+                        {{ __('Clients') }}
+                    </x-nav-link>
+                </div>                
             </div>
 
             <!-- Settings Dropdown -->
@@ -70,6 +73,9 @@
             <x-responsive-nav-link :href="route('tenant.dashboard', ['tenant' => auth()->user()->tenant->slug])" :active="request()->routeIs('tenant.dashboard')">
                 {{ __('Dashboard') }}
             </x-nav-link>
+            <x-responsive-nav-link :href="route('tenant.clients.index', ['tenant' => auth()->user()->tenant->slug])" :active="request()->routeIs('tenant.clients.*')">
+                {{ __('Clients') }}
+            </x-responsive-nav-link>
         </div>
 
         <!-- Responsive Settings Options -->
