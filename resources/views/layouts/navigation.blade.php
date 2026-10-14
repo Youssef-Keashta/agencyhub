@@ -25,6 +25,12 @@
                         {{ __('Campaigns') }}
                     </x-nav-link>
 
+                    @if (auth()->user()->isOwner())
+                        <x-nav-link :href="route('tenant.members.index', ['tenant' => auth()->user()->tenant->slug])" :active="request()->routeIs('tenant.members.*')">
+                            {{ __('Members') }}
+                        </x-nav-link>
+                    @endif
+
                 </div>                
             </div>
 
@@ -89,6 +95,12 @@
             <x-responsive-nav-link :href="route('tenant.campaigns.index', ['tenant' => auth()->user()->tenant->slug])" :active="request()->routeIs('tenant.campaigns.*')">
                 {{ __('Campaigns') }}
             </x-responsive-nav-link>
+
+            @if (auth()->user()->isOwner())
+                <x-responsive-nav-link :href="route('tenant.members.index', ['tenant' => auth()->user()->tenant->slug])" :active="request()->routeIs('tenant.members.*')">
+                    {{ __('Members') }}
+                </x-responsive-nav-link>
+            @endif
             
         </div>
 

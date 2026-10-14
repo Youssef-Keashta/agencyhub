@@ -75,6 +75,8 @@ class ClientController extends Controller
     {
         $client = Client::findOrFail($client);
 
+        $this->authorize('delete', $client);
+
         try {
             $client->delete();
         } catch (QueryException $e) {
