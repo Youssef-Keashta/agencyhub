@@ -6,6 +6,8 @@ use App\Models\Client;
 use App\Models\Tenant;
 use App\Http\Requests\StoreClientRequest;
 use App\Http\Requests\UpdateClientRequest;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Database\QueryException;
 
 class ClientController extends Controller
 {
@@ -69,10 +71,18 @@ class ClientController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Tenant $tenant, string $client)
+    public function destroy(Tenant $tenant, string $client): RedirectResponse
     {
         $client = Client::findOrFail($client);
-        $client->delete();
+
+        try {
+            $client->delete();
+        } catch (QueryException $e) {
+            return redirect()
+                ->route('tenant.clients.index', ['tenant' => auth()->user()->tenant->slug])
+                ->with('error', 'Cannot delete this client — they have campaigns attached.');
+        }
+
         return redirect()
             ->route('tenant.clients.index', ['tenant' => auth()->user()->tenant->slug])
             ->with('status', 'Client deleted.');

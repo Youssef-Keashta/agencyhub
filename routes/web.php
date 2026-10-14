@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\CampaignController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -12,8 +13,12 @@ Route::get('/', function () {
 Route::middleware(['auth', 'tenant'])->prefix('{tenant}')->group(function () {
     Route::get('/dashboard', DashboardController::class)
         ->name('tenant.dashboard');
+
     Route::resource('clients', ClientController::class)
         ->names('tenant.clients');
+
+    Route::resource('campaigns', CampaignController::class)
+        ->names('tenant.campaigns');
 });
 
 

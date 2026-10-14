@@ -12,12 +12,21 @@
                     <p>Tenant: <strong>{{ $tenant->name }}</strong></p>
                     <p>Slug: <code>{{ $tenant->slug }}</code></p>
                     <p>Role: {{ auth()->user()->role->label() }}</p>
+                    
                     <p class="mt-4">
                         <a href="{{ route('tenant.clients.index', ['tenant' => $tenant->slug]) }}"
                         class="text-blue-600 dark:text-blue-400 hover:underline">
                             Manage Clients →
                         </a>
                     </p>
+
+                    <p class="mt-2">
+                        <a href="{{ route('tenant.campaigns.index', ['tenant' => $tenant->slug]) }}"
+                        class="text-blue-600 dark:text-blue-400 hover:underline">
+                            Manage Campaigns →
+                        </a>
+                    </p>
+                    
                 </div>
             </div>
         </div>
