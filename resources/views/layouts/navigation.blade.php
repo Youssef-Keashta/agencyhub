@@ -12,12 +12,19 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+
                     <x-nav-link :href="route('tenant.dashboard', ['tenant' => auth()->user()->tenant->slug])" :active="request()->routeIs('tenant.dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
                     <x-nav-link :href="route('tenant.clients.index', ['tenant' => auth()->user()->tenant->slug])" :active="request()->routeIs('tenant.clients.*')">
                         {{ __('Clients') }}
                     </x-nav-link>
+
+                    <x-nav-link :href="route('tenant.campaigns.index', ['tenant' => auth()->user()->tenant->slug])" :active="request()->routeIs('tenant.campaigns.*')">
+                        {{ __('Campaigns') }}
+                    </x-nav-link>
+
                 </div>                
             </div>
 
@@ -70,12 +77,19 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
+
             <x-responsive-nav-link :href="route('tenant.dashboard', ['tenant' => auth()->user()->tenant->slug])" :active="request()->routeIs('tenant.dashboard')">
                 {{ __('Dashboard') }}
             </x-nav-link>
+
             <x-responsive-nav-link :href="route('tenant.clients.index', ['tenant' => auth()->user()->tenant->slug])" :active="request()->routeIs('tenant.clients.*')">
                 {{ __('Clients') }}
             </x-responsive-nav-link>
+
+            <x-responsive-nav-link :href="route('tenant.campaigns.index', ['tenant' => auth()->user()->tenant->slug])" :active="request()->routeIs('tenant.campaigns.*')">
+                {{ __('Campaigns') }}
+            </x-responsive-nav-link>
+            
         </div>
 
         <!-- Responsive Settings Options -->
