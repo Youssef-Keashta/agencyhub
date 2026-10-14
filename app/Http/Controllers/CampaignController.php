@@ -65,6 +65,9 @@ class CampaignController extends Controller
     public function destroy(Tenant $tenant, string $campaign): RedirectResponse
     {
         $campaign = Campaign::findOrFail($campaign);
+
+        $this->authorize('delete', $campaign); 
+
         $campaign->delete();
 
         return redirect()

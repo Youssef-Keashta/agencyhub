@@ -54,14 +54,16 @@
                                    class="text-blue-600 dark:text-blue-400 hover:underline">View</a>
                                 <a href="{{ route('tenant.campaigns.edit', ['tenant' => auth()->user()->tenant->slug, 'campaign' => $campaign]) }}"
                                    class="text-yellow-600 dark:text-yellow-400 hover:underline">Edit</a>
-                                <form method="POST"
-                                      action="{{ route('tenant.campaigns.destroy', ['tenant' => auth()->user()->tenant->slug, 'campaign' => $campaign]) }}"
-                                      class="inline"
-                                      onsubmit="return confirm('Delete this campaign?');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-red-600 dark:text-red-400 hover:underline">Delete</button>
-                                </form>
+                                @if (auth()->user()->isOwner())
+                                   <form method="POST"
+                                        action="{{ route('tenant.campaigns.destroy', ['tenant' => auth()->user()->tenant->slug, 'campaign' => $campaign]) }}"
+                                        class="inline"
+                                        onsubmit="return confirm('Delete this campaign?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="text-red-600 dark:text-red-400 hover:underline">Delete</button>
+                                    </form>
+                                @endif
                             </td>
                         </tr>
 
