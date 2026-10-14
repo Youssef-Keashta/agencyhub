@@ -49,10 +49,15 @@
                             <td class="px-4 py-3">{{ $client->phone ?? '—' }}</td>
                             <td class="px-4 py-3">{{ $client->industry ?? '—' }}</td>
                             <td class="px-4 py-3 text-right space-x-2">
-                                <a href="{{ route('tenant.clients.show', [...]) }}" class="...">View</a>
-                                <a href="{{ route('tenant.clients.edit', [...]) }}" class="...">Edit</a>
+                                <a href="{{ route('tenant.clients.show', ['tenant' => auth()->user()->tenant->slug, 'client' => $client]) }}"
+                                class="text-blue-600 dark:text-blue-400 hover:underline">View</a>
+                                <a href="{{ route('tenant.clients.edit', ['tenant' => auth()->user()->tenant->slug, 'client' => $client]) }}"
+                                class="text-yellow-600 dark:text-yellow-400 hover:underline">Edit</a>
                                 @if (auth()->user()->isOwner())
-                                    <form method="POST" action="{{ route('tenant.clients.destroy', [...]) }}" class="inline" onsubmit="return confirm('Delete this client?');">
+                                    <form method="POST"
+                                        action="{{ route('tenant.clients.destroy', ['tenant' => auth()->user()->tenant->slug, 'client' => $client]) }}"
+                                        class="inline"
+                                        onsubmit="return confirm('Delete this client?');">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="text-red-600 dark:text-red-400 hover:underline">Delete</button>
