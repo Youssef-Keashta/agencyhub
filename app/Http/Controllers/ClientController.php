@@ -8,15 +8,28 @@ use App\Http\Requests\StoreClientRequest;
 use App\Http\Requests\UpdateClientRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Database\QueryException;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class ClientController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request): View
     {
-        return view('clients.index', ['clients' => Client::orderBy('name')->get()]);
+        $search = trim($request->input('search', ''));
+
+        $clients = Client::query()
+            ->when($search !== '', fn ($q) => $q->where('name', 'like', "%{$search}%"))
+            ->orderBy('name')
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('clients.index', [
+            'clients' => $clients,
+            'search' => $search,
+        ]);
     }
 
     /**
