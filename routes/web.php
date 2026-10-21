@@ -11,6 +11,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::prefix('admin')
+    ->name('admin.')
+    ->group(base_path('routes/admin.php'));
+
 Route::middleware(['auth', 'tenant'])->prefix('{tenant}')->group(function () {
     Route::get('/dashboard', DashboardController::class)
         ->name('tenant.dashboard');

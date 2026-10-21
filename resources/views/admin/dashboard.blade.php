@@ -25,7 +25,7 @@
                 <div class="p-6 text-gray-900 dark:text-gray-100">
                     <p>Admin: <strong>{{ $admin->name }}</strong></p>
                     <p class="mt-4 space-x-4">
-                        <a href="{{ route('admin.tenants.index' }}"
+                        <a href="{{ route('admin.tenants.index') }}"
                            class="text-blue-600 dark:text-blue-400 hover:underline">
                             Manage Tenants →
                         </a>

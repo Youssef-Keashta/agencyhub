@@ -11,23 +11,37 @@ use App\Enums\Role;
 use App\Http\Requests\Admin\StoreTenantRequest;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 
 class TenantController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request): View
     {
-        //
+        $search = trim($request->input('search', ''));
+
+        $tenants = Tenant::query()
+            ->with('owner')
+            ->withCount('users')
+            ->when($search !== '', fn ($q) => $q->where('name', 'like', "%{$search}%"))
+            ->orderByDesc('created_at')
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('admin.tenants.index', [
+            'tenants' => $tenants,
+            'search' => $search
+        ]);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(): View
     {
-        //
+        return view('admin.tenants.create');
     }
 
     /**
