@@ -9,6 +9,7 @@ use App\Models\Tenant;
 use App\Models\User;
 use App\Enums\Role;
 use App\Http\Requests\Admin\StoreTenantRequest;
+use App\Http\Requests\Admin\UpdateTenantRequest;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -83,17 +84,25 @@ class TenantController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Tenant $tenant):View
     {
-        //
+        return view('admin.tenants.edit', compact('tenant'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateTenantRequest $request, Tenant $tenant):RedirectResponse
     {
-        //
+        $data = $request->validated();
+        $tenant->update([
+            'name' => $data['agency_name'],
+            'slug' => $data['slug'],
+        ]);
+        
+        return redirect()
+            ->route('admin.tenants.index')
+            ->with('status', 'Tenant Updated Successfully');
     }
 
     /**
