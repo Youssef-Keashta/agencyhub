@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\Auth\AuthenticatedSessionController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\TenantController;
 
 Route::middleware('guest:admin')->group(function(){
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
@@ -17,4 +18,6 @@ Route::middleware('auth:admin')->group(function(){
 
     Route::get('dashboard', DashboardController::class)
         ->name('dashboard');
+    
+    Route::resource('tenants', TenantController::class);
 });

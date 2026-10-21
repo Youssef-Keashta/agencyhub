@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use App\Models\Tenant;
+use App\Models\User;
+use App\Enums\Role;
+use App\Http\Requests\Admin\StoreTenantRequest;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Http\RedirectResponse;
+
+class TenantController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(StoreTenantRequest $request): RedirectResponse
+    {
+        ['user' => $user, 'tenant' => $tenant] = DB::transaction(function () use ($request) {
+            $data = $request->validated();
+
+            $tenant = Tenant::create([
+                'name' => $data['agency_name'],
+                'slug' => $data['slug']
+            ]);
+            $user = new User();
+            $user->name = $data['name'];
+            $user->email = $data['email'];
+            $user->password = $data['password'];  // cast hashes
+            $user->role = Role::Owner;
+            $user->tenant_id = $tenant->id;
+            $user->save();
+
+            return ['user' => $user, 'tenant' => $tenant];
+        });
+        event(new Registered($user));
+
+        return redirect()->route('admin.tenants.index')
+            ->with('status', 'Tenant Created Sucessfully');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}
