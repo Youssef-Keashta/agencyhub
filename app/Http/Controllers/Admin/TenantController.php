@@ -12,6 +12,7 @@ use App\Http\Requests\Admin\StoreTenantRequest;
 use App\Http\Requests\Admin\UpdateTenantRequest;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Database\QueryException;
 use Illuminate\View\View;
 
 class TenantController extends Controller
@@ -108,8 +109,19 @@ class TenantController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Tenant $tenant):RedirectResponse
     {
-        //
+        try {
+            $tenant->delete();
+        } catch (QueryException $e) {
+            return redirect()
+                ->route('admin.tenants.index')
+                ->with('error', 'Cannot delete this tenant — they have clients / campaigns attached.');
+        }
+
+        return redirect()
+            ->route('admin.tenants.index')
+            ->with('status', 'Tenant (and users of this tenant) Deleted Successfully');
     }
+    
 }
