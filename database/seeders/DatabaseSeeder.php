@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Enums\Role;
+use App\Models\Admin;
 use App\Models\Campaign;
 use App\Models\Client;
 use App\Models\Tenant;
@@ -37,10 +38,13 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Stark Enterprises',   'email' => 'info@stark.test',  'industry' => 'Technology'],
         ]);
 
-        $this->command->info('Seeded 2 tenants with demo clients and campaigns.');
+        $this->createAdmin('Admin', 'admin@agencyhub.test');
+
+        $this->command->info('Seeded 2 tenants with demo clients and campaigns + seeded 1 Admin');
         $this->command->info('Logins (password: password123):');
         $this->command->info('  acme   → alice@acme.test (owner), charlie@acme.test (member)');
         $this->command->info('  globex → bob@globex.test (owner), dave@globex.test (member)');
+        $this->command->info('  admin → admin@agencyhub.test');
     }
 
     private function createOwner(Tenant $tenant, string $name, string $email): void
@@ -61,6 +65,14 @@ class DatabaseSeeder extends Seeder
         $user->password = 'password123';
         $user->role = Role::Member;
         $user->save();
+    }
+
+    private function createAdmin(string $name, string $email):void 
+    {
+        $admin = Admin::firstOrNew(['email' => $email]);
+        $admin->name = $name;
+        $admin->password = 'password123';
+        $admin->save();
     }
 
     /**

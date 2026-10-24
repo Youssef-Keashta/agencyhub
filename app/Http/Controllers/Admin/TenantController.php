@@ -112,8 +112,9 @@ class TenantController extends Controller
     public function destroy(Tenant $tenant):RedirectResponse
     {
         try {
-            $tenant->delete();
-        } catch (QueryException $e) {
+            DB::transaction(fn () => $tenant->delete());
+        } 
+        catch (QueryException $e) {
             return redirect()
                 ->route('admin.tenants.index')
                 ->with('error', 'Cannot delete this tenant — they have clients / campaigns attached.');
