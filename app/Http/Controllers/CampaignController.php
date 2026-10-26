@@ -16,10 +16,11 @@ class CampaignController extends Controller
     public function index(Request $request): View
     {
         $search = trim($request->input('search', ''));
+        $search = strtolower($search);
 
         $campaigns = Campaign::query()
             ->with('client')
-            ->when($search !== '', fn ($q) => $q->where('name', 'like', "%{$search}%"))
+            ->when($search !== '', fn ($q) => $q->whereRaw('LOWER(name) like ?', ["%{$search}%"]))
             ->orderByDesc('created_at')
             ->paginate(15)
             ->withQueryString();

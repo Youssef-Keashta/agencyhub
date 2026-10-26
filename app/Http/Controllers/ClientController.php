@@ -19,9 +19,10 @@ class ClientController extends Controller
     public function index(Request $request): View
     {
         $search = trim($request->input('search', ''));
+        $search = strtolower($search);
 
         $clients = Client::query()
-            ->when($search !== '', fn ($q) => $q->where('name', 'like', "%{$search}%"))
+            ->when($search !== '', fn ($q) => $q->whereRaw('LOWER(name) like ?', ["%{$search}%"]))
             ->orderBy('name')
             ->paginate(15)
             ->withQueryString();
