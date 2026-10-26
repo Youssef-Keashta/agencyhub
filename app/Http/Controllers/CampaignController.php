@@ -9,13 +9,25 @@ use App\Models\Client;
 use App\Models\Tenant;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class CampaignController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $search = trim($request->input('search', ''));
+        $search = strtolower($search);
+
+        $campaigns = Campaign::query()
+            ->with('client')
+            ->when($search !== '', fn ($q) => $q->whereRaw('LOWER(name) like ?', ["%{$search}%"]))
+            ->orderByDesc('created_at')
+            ->paginate(15)
+            ->withQueryString();
+
         return view('campaigns.index', [
-            'campaigns' => Campaign::with('client')->orderByDesc('created_at')->get(),
+            'campaigns' => $campaigns,
+            'search' => $search,
         ]);
     }
 

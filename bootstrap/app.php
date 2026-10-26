@@ -5,6 +5,8 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use App\Http\Middleware\SetCurrentTenant;
 use App\Http\Middleware\EnsureUserIsOwner;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -17,6 +19,12 @@ return Application::configure(basePath: dirname(__DIR__))
             'tenant' => SetCurrentTenant::class,
             'owner' => EnsureUserIsOwner::class,
         ]);
+        $middleware->redirectGuestsTo(fn (Request $request) => 
+            $request->is('admin*') ? route('admin.login') : route('login')
+        );
+        $middleware->redirectUsersTo(fn (Request $request) => 
+            $request->is('admin*') ? route('admin.dashboard') : route('dashboard')
+        );
         $middleware->prependToPriorityList(
             before: \Illuminate\Routing\Middleware\SubstituteBindings::class,
             prepend: \App\Http\Middleware\SetCurrentTenant::class,
