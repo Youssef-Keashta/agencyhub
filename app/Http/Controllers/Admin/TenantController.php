@@ -7,6 +7,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Models\Client;
+use App\Models\Campaign;
+use App\Models\Scopes\TenantScope;
 use App\Enums\Role;
 use App\Http\Requests\Admin\StoreTenantRequest;
 use App\Http\Requests\Admin\UpdateTenantRequest;
@@ -77,9 +80,53 @@ class TenantController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Tenant $tenant):View
     {
-        //
+        $owner = $tenant->owner()->first();
+
+        $users = $tenant->users()
+            ->orderBy('role')
+            ->orderBy('name')
+            ->get();
+        
+        $clients = Client::withoutGlobalScope(TenantScope::class)
+            ->where('tenant_id', $tenant->id)
+            ->orderByDesc('created_at')
+            ->take(10)
+            ->get();
+        
+        $clientTotal = Client::withoutGlobalScope(TenantScope::class)
+            ->where('tenant_id', $tenant->id)
+            ->count();
+        
+
+        $rows = Campaign::withoutGlobalScope(TenantScope::class)
+            ->where('tenant_id', $tenant->id)
+            ->select(
+                'status',
+                DB::raw('count(*) as count'),
+                DB::raw('coalesce(sum(budget), 0) as budget')
+            )
+            ->groupBy('status')
+            ->get();
+        
+        $campaignTotal = (int) $rows->sum('count');
+
+        $campaignBreakdown = $rows->map(fn ($r) => [
+            'status' => $r->status,
+            'count'  => (int) $r->count,
+            'budget' => (float) $r->budget,
+        ])->values()->all();
+
+        return view('admin.tenants.show', [
+            'tenant' => $tenant,
+            'owner' => $owner,
+            'users' => $users,
+            'clients' => $clients,
+            'clientTotal' => $clientTotal,
+            'campaignTotal' => $campaignTotal,
+            'campaignBreakdown' => $campaignBreakdown
+        ]);
     }
 
     /**
